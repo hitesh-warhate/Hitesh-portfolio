@@ -54,6 +54,32 @@ function Motif({ kind, color }) {
           <path d="M10 90 H190" opacity="0.3" />
         </g>
       )}
+      {kind === 'kanban' && (
+        <g {...s}>
+          {[0, 1, 2].map((col) => (
+            <g key={col}>
+              <rect x={96 + col * 34} y="14" width="28" height="92" rx="4" opacity="0.35" />
+              {Array.from({ length: 3 - col }).map((_, r) => (
+                <rect key={r} x={100 + col * 34} y={24 + r * 22} width="20" height="16" rx="2" fill={col === 2 ? color : 'none'} opacity={col === 2 ? 0.55 : 0.8} />
+              ))}
+            </g>
+          ))}
+          <path d="M126 32 C 132 26, 134 26, 138 30" strokeDasharray="3 3" />
+          <path d="M146 30 l4 4 l8 -9" strokeWidth="2" opacity="0.9" />
+        </g>
+      )}
+      {kind === 'wave' && (
+        <g {...s}>
+          {Array.from({ length: 30 }).map((_, i) => {
+            const h = 6 + Math.abs(Math.sin(i * 0.7) * 34) + ((i * 13) % 9)
+            return <path key={i} d={`M${60 + i * 4.6} ${60 - h / 2} v${h}`} strokeWidth="2" opacity={0.4 + (i % 4) * 0.12} />
+          })}
+          <circle cx="40" cy="60" r="18" />
+          <circle cx="34" cy="55" r="2" fill={color} />
+          <circle cx="46" cy="55" r="2" fill={color} />
+          <path d="M32 65 Q 40 72 48 65" strokeWidth="1.8" />
+        </g>
+      )}
       {kind === 'chart' && (
         <g {...s}>
           {Array.from({ length: 14 }).map((_, i) => {

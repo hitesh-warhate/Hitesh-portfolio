@@ -77,6 +77,29 @@ export default function ProjectModal({ project: p, onClose, onOpen }) {
           </div>
         </div>
 
+        {p.demo && (
+          <div className="modal-section">
+            <div className="trailer-head">
+              <h3>
+                <i className="live-dot" /> Live Preview
+              </h3>
+              <a href={p.demo} target="_blank" rel="noreferrer">
+                Open full screen ↗
+              </a>
+            </div>
+            <div className="trailer">
+              <div className="trailer-bar">
+                <span />
+                <span />
+                <span />
+                <em>{p.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')}</em>
+              </div>
+              <iframe src={p.demo} title={`${p.title} live demo`} loading="lazy" />
+            </div>
+            <p className="muted trailer-note">This is the real app, running live. Create an account to try it out.</p>
+          </div>
+        )}
+
         <div className="modal-section">
           <h3>Episodes</h3>
           {p.features.map((f, i) => (

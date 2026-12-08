@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
-import { profile, education, focus, projects, skills, journey } from '../data'
+import { profile, education, certifications, focus, projects, skills, journey } from '../data'
 import ProjectArt from './ProjectArt'
 import { SplitText, Tilt, CountUp, Marquee, ScrollWords, useMedia } from './anim'
 
@@ -148,6 +148,11 @@ function Poster({ p, i, onOpen }) {
       </motion.span>
       <Tilt className="poster-card" max={8}>
         <ProjectArt project={p} />
+        {p.live && (
+          <span className="live-badge">
+            <i /> Live now
+          </span>
+        )}
         <div className="poster-info">
           <div className="poster-btns">
             <span className="circle white">
@@ -363,6 +368,14 @@ export function FullStory({ onOpen }) {
                   {education.span} · CGPA {education.cgpa}
                 </span>
               </div>
+              {education.school.map(([d, c, g]) => (
+                <div className="script-item" key={d}>
+                  <b>{c}</b>
+                  <span className="muted">
+                    {d} · {g}
+                  </span>
+                </div>
+              ))}
 
               <h4>Experience</h4>
               {exp.map((e) => (
@@ -387,8 +400,15 @@ export function FullStory({ onOpen }) {
               <h4>The Plot</h4>
               <ScrollWords
                 className="script-p"
-                text="I am passionate about creating efficient, scalable systems that solve complex problems. My focus is primarily on backend infrastructure, building full-stack platforms, and integrating robust DevOps pipelines into production-ready applications."
+                text="I am an Information Technology student who loves turning ideas into working web apps. I build with the MERN stack and SQL databases — responsive interfaces, REST APIs with JWT auth and clean CRUD on PostgreSQL — and I bring in AI/ML where it helps, from a Gemini assistant in TaskFlow to multimodal emotion detection in RAMEI. Next up: a fresher full-stack role where I can learn and grow on real-world projects."
               />
+              <h4>Certifications</h4>
+              {certifications.map(([c, w]) => (
+                <div className="script-item" key={c}>
+                  <b>{c}</b>
+                  <span className="muted">{w}</span>
+                </div>
+              ))}
               <h4>Core Focus</h4>
               <ul className="focus">
                 {focus.map((f, i) => (

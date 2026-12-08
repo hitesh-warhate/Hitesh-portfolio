@@ -197,6 +197,18 @@ function HeroScene({ pinned, onPlay }) {
                 </svg>
                 View Resume
               </motion.a>
+              {liveProject && (
+                <motion.a
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="btn btn-live"
+                  href={liveProject.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <i className="live-dot" /> {liveProject.title} is live
+                </motion.a>
+              )}
             </motion.div>
           </motion.div>
         </motion.div>
@@ -265,13 +277,15 @@ function HeroLetter({ ch, progress, offset, lift }) {
   )
 }
 
+const liveProject = projects.find((x) => x.live)
+
 const fadeUp = {
   hide: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] } },
 }
 
 const continueCards = {
-  originals: { title: 'My Projects', sub: 'Four originals, built end to end', bg: ['#7f1d1d', '#e50914'], progress: 72 },
+  originals: { title: 'My Projects', sub: `${projects.length} originals · TaskFlow is live`, bg: ['#7f1d1d', '#e50914'], progress: 72 },
   skills: { title: 'Skill Universe', sub: 'Languages, frameworks & tools', bg: ['#3b0764', '#a855f7'], progress: 45 },
   journey: { title: 'My Journey', sub: 'College, internships & beyond', bg: ['#78350f', '#f59e0b'], progress: 60 },
   story: { title: 'About Me', sub: 'The plot · Education · Experience', bg: ['#0c4a6e', '#0ea5e9'], progress: 30 },
