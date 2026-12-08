@@ -13,7 +13,7 @@ export const profile = {
   githubUser: 'hitesh-warhate',
   linkedin: 'https://linkedin.com/in/hitesh-warhate',
   email: 'hiteshwarhate5@gmail.com',
-  resume: 'https://drive.google.com/file/d/1pyZzi4_JEAEqgWv2NvAe7AqQzsm5nYIz/view?usp=sharing',
+  resume: '/Hitesh_Warhate_Resume.pdf',
 }
 
 export const education = {
